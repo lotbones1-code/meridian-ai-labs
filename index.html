@@ -1,681 +1,485 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meridian AI — Custom AI Agents & Autonomous Systems for Business</title>
-    <meta name="description" content="We build custom AI agents that automate your business operations — from customer service to lead generation, content creation to data pipelines. Enterprise-grade autonomous systems.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { 'sans': ['Inter', 'system-ui', 'sans-serif'] },
-                    colors: {
-                        'brand': { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
-                        'dark': { 800: '#1e1b2e', 900: '#13111c', 950: '#0c0a14' }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { font-family: 'Inter', system-ui, sans-serif; }
-        .gradient-text { background: linear-gradient(135deg, #818cf8, #6366f1, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .gradient-border { border-image: linear-gradient(135deg, #6366f1, #a78bfa) 1; }
-        .card-hover { transition: all 0.3s ease; }
-        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15); }
-        .bg-grid { background-image: radial-gradient(circle, rgba(99, 102, 241, 0.1) 1px, transparent 1px); background-size: 40px 40px; }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        .float { animation: float 6s ease-in-out infinite; }
-        .glow { box-shadow: 0 0 60px rgba(99, 102, 241, 0.3); }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian AI — Production Automation Sprint</title>
+  <meta name="description" content="One qualified business workflow, built with deduplication, recovery paths, end-to-end tests, and handover documentation in a fixed 7-day production sprint.">
+  <meta name="theme-color" content="#171713">
+  <meta property="og:title" content="Meridian AI — Production Automation Sprint">
+  <meta property="og:description" content="One workflow. Built, tested, and handed over with an acceptance receipt.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lotbones1-code.github.io/meridian-ai-labs/">
+  <link rel="canonical" href="https://lotbones1-code.github.io/meridian-ai-labs/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='22' fill='%23171713'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='30' font-family='monospace' fill='%23d8ff3e'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f1eee6;
+      --paper-deep: #e7e2d6;
+      --ink: #171713;
+      --muted: #69685f;
+      --line: rgba(23, 23, 19, .18);
+      --signal: #d8ff3e;
+      --signal-deep: #b9e51d;
+      --coral: #ff5f43;
+      --white: #fffdf7;
+      --radius: 22px;
+      --shadow: 0 24px 80px rgba(23, 23, 19, .13);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 7% 4%, rgba(216, 255, 62, .28), transparent 26rem),
+        linear-gradient(90deg, rgba(23,23,19,.035) 1px, transparent 1px),
+        linear-gradient(rgba(23,23,19,.035) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 42px 42px, 42px 42px, auto;
+      font-family: "Manrope", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    .wrap { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+    .mono { font-family: "DM Mono", monospace; letter-spacing: -.02em; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 1.15rem;
+      font: 500 .77rem/1 "DM Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+    }
+    .eyebrow::before { content: ""; width: 27px; height: 3px; background: var(--coral); }
+
+    .announcement {
+      background: var(--ink);
+      color: var(--white);
+      text-align: center;
+      padding: .62rem 1rem;
+      font: 400 .74rem/1.4 "DM Mono", monospace;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+    .announcement b { color: var(--signal); font-weight: 500; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; font-weight: 700; }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 37px;
+      aspect-ratio: 1;
+      background: var(--ink);
+      color: var(--signal);
+      border-radius: 50% 50% 50% 9px;
+      font: 500 .78rem/1 "DM Mono", monospace;
+      transform: rotate(-7deg);
+    }
+    .mark span { transform: rotate(7deg); }
+    .nav-links { display: flex; align-items: center; gap: 1.6rem; font-size: .84rem; font-weight: 600; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:not(.button):hover { text-decoration: underline; text-underline-offset: 5px; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      min-height: 47px;
+      padding: .78rem 1.15rem;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .88rem;
+      box-shadow: 4px 4px 0 var(--signal);
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--signal); }
+    .button.secondary { background: transparent; color: var(--ink); box-shadow: none; }
+    .button.secondary:hover { background: var(--white); box-shadow: 4px 4px 0 var(--ink); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.18fr .82fr;
+      gap: clamp(2rem, 7vw, 7rem);
+      align-items: center;
+      min-height: 720px;
+      padding: 86px 0 94px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    h1 {
+      max-width: 780px;
+      margin-bottom: 1.55rem;
+      font-family: "Newsreader", serif;
+      font-size: clamp(4rem, 8.1vw, 7.5rem);
+      line-height: .83;
+      letter-spacing: -.065em;
+      font-weight: 600;
+    }
+    h1 em { color: var(--coral); font-style: italic; font-weight: 500; }
+    .hero-copy > p:not(.eyebrow) { max-width: 650px; margin: 0 0 2rem; color: #45453e; font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; }
+    .subnote { margin-top: 1.4rem; color: var(--muted); font: 400 .76rem/1.55 "DM Mono", monospace; }
+
+    .receipt {
+      position: relative;
+      width: min(100%, 430px);
+      margin-left: auto;
+      padding: 1.5rem;
+      background: var(--white);
+      border: 1px solid var(--ink);
+      border-radius: 5px;
+      box-shadow: var(--shadow);
+      transform: rotate(2.2deg);
+    }
+    .receipt::after {
+      content: "ACCEPTANCE\A RECEIPT";
+      white-space: pre;
+      position: absolute;
+      right: -4px;
+      top: 72px;
+      padding: .45rem .65rem;
+      border: 2px solid var(--coral);
+      color: var(--coral);
+      font: 500 .68rem/1.1 "DM Mono", monospace;
+      letter-spacing: .08em;
+      transform: rotate(8deg);
+    }
+    .receipt-head { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px dashed var(--line); }
+    .receipt-head strong { font: 500 .78rem/1.4 "DM Mono", monospace; }
+    .receipt-head span { color: var(--muted); font: 400 .7rem/1.4 "DM Mono", monospace; text-align: right; }
+    .receipt-list { list-style: none; padding: 1rem 0; margin: 0; border-bottom: 1px dashed var(--line); }
+    .receipt-list li { display: flex; gap: .75rem; padding: .46rem 0; font-size: .9rem; }
+    .receipt-list li::before { content: "✓"; color: #527000; font: 500 .8rem/1.8 "DM Mono", monospace; }
+    .receipt-total { display: flex; justify-content: space-between; align-items: end; padding-top: 1.15rem; }
+    .receipt-total small { display: block; color: var(--muted); font: .65rem/1.5 "DM Mono", monospace; text-transform: uppercase; }
+    .receipt-total b { font-family: "Newsreader", serif; font-size: 2rem; letter-spacing: -.04em; }
+
+    section { padding: 100px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: .7fr 1.3fr; gap: 3rem; margin-bottom: 58px; }
+    .section-head h2 { max-width: 780px; margin-bottom: 0; font-family: "Newsreader", serif; font-size: clamp(2.7rem, 5.5vw, 5.25rem); line-height: .96; letter-spacing: -.045em; }
+    .section-head p { max-width: 590px; margin: .4rem 0 0; color: var(--muted); font-size: 1.05rem; }
+
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--ink); background: var(--white); }
+    .step { min-height: 315px; padding: 1.65rem; border-right: 1px solid var(--ink); }
+    .step:last-child { border-right: 0; }
+    .step-num { display: block; margin-bottom: 4.3rem; color: var(--coral); font: 500 .8rem/1 "DM Mono", monospace; }
+    .step h3 { margin-bottom: .8rem; font-family: "Newsreader", serif; font-size: 1.85rem; letter-spacing: -.035em; }
+    .step p { margin: 0; color: var(--muted); font-size: .91rem; }
+
+    .deliverables { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--ink); border: 1px solid var(--ink); }
+    .deliverable { display: grid; grid-template-columns: 55px 1fr; gap: 1.1rem; padding: 1.55rem; background: var(--paper); }
+    .deliverable .icon { display: grid; place-items: center; width: 50px; height: 50px; border: 1px solid var(--ink); border-radius: 50%; font: 500 .76rem/1 "DM Mono", monospace; background: var(--signal); }
+    .deliverable h3 { margin: .05rem 0 .35rem; font-size: 1rem; }
+    .deliverable p { margin: 0; color: var(--muted); font-size: .87rem; }
+
+    .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+    .fit-card { padding: clamp(1.5rem, 4vw, 2.6rem); border: 1px solid var(--ink); border-radius: var(--radius); background: var(--white); }
+    .fit-card.no { background: var(--ink); color: var(--white); }
+    .fit-card h3 { font-family: "Newsreader", serif; font-size: 2rem; letter-spacing: -.035em; }
+    .fit-card ul { list-style: none; padding: 0; margin: 0; }
+    .fit-card li { position: relative; padding: .75rem 0 .75rem 1.65rem; border-top: 1px solid var(--line); font-size: .91rem; }
+    .fit-card.no li { border-color: rgba(255,255,255,.18); color: #d6d2c8; }
+    .fit-card li::before { content: "+"; position: absolute; left: .1rem; color: #5f7b00; font: 500 1rem/1.5 "DM Mono", monospace; }
+    .fit-card.no li::before { content: "—"; color: var(--coral); }
+
+    .pricing { display: grid; grid-template-columns: .75fr 1.25fr; gap: 1.4rem; align-items: stretch; }
+    .price-card { position: relative; padding: clamp(1.7rem, 4vw, 3rem); border: 1px solid var(--ink); border-radius: var(--radius); background: var(--white); overflow: hidden; }
+    .price-card.featured { background: var(--signal); }
+    .price-label { display: block; margin-bottom: 1.2rem; font: 500 .72rem/1 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+    .price { margin-bottom: .7rem; font-family: "Newsreader", serif; font-size: clamp(3.4rem, 7vw, 6rem); line-height: .85; letter-spacing: -.065em; }
+    .price-card p { max-width: 520px; margin: 0 0 1.5rem; color: #4e4d46; }
+    .price-card.featured p { color: #303023; }
+    .price-card .button { margin-top: .5rem; }
+    .terms { margin-top: 1.2rem !important; font: 400 .7rem/1.5 "DM Mono", monospace; }
+
+    .proof-strip { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; padding: clamp(2rem, 6vw, 5rem); background: var(--coral); border: 1px solid var(--ink); border-radius: var(--radius); }
+    .proof-strip h2 { margin-bottom: 1rem; font-family: "Newsreader", serif; font-size: clamp(2.6rem, 5vw, 4.8rem); line-height: .96; letter-spacing: -.045em; }
+    .proof-strip p { margin: 0; max-width: 650px; }
+    .proof-code { padding: 1.25rem; background: var(--ink); color: var(--white); border-radius: 12px; font: 400 .72rem/1.85 "DM Mono", monospace; box-shadow: 7px 7px 0 rgba(255,255,255,.65); overflow: auto; }
+    .proof-code .good { color: var(--signal); }
+    .proof-code .soft { color: #aaa99f; }
+
+    .cta { text-align: center; padding: 118px 0; }
+    .cta h2 { max-width: 900px; margin: 0 auto 1.2rem; font-family: "Newsreader", serif; font-size: clamp(3.1rem, 7vw, 7rem); line-height: .87; letter-spacing: -.06em; }
+    .cta p { max-width: 650px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.05rem; }
+    .cta .button { font-size: 1rem; padding: 1rem 1.35rem; }
+
+    footer { border-top: 1px solid var(--line); padding: 2.2rem 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font: 400 .72rem/1.6 "DM Mono", monospace; }
+    .footer-inner a { text-underline-offset: 4px; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.on { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.button) { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 68px 0 90px; }
+      .receipt { margin: 2rem auto 0; }
+      .section-head, .pricing, .proof-strip { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step:nth-child(2) { border-right: 0; }
+      .step:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
+      .fit-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .announcement { font-size: .64rem; }
+      nav { min-height: 68px; }
+      .nav-links .button { padding: .65rem .9rem; min-height: 41px; font-size: .76rem; box-shadow: 3px 3px 0 var(--signal); }
+      h1 { font-size: clamp(3.7rem, 19vw, 5.2rem); }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .receipt::after { right: -5px; top: 78px; }
+      .section-head { gap: 1rem; }
+      .steps, .deliverables { grid-template-columns: 1fr; }
+      .step { min-height: auto; border-right: 0; border-bottom: 1px solid var(--ink); }
+      .step:last-child { border-bottom: 0; }
+      .step-num { margin-bottom: 2rem; }
+      .deliverable { grid-template-columns: 45px 1fr; }
+      .deliverable .icon { width: 42px; height: 42px; }
+      .footer-inner { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
-<body class="bg-dark-950 text-gray-100">
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-dark-950/80 backdrop-blur-xl border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center">
-                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                </div>
-                <span class="text-xl font-bold">Meridian<span class="text-brand-400">AI</span></span>
-            </div>
-            <div class="hidden md:flex items-center gap-8 text-sm text-gray-400">
-                <a href="#services" class="hover:text-white transition">Services</a>
-                <a href="#process" class="hover:text-white transition">Process</a>
-                <a href="#case-studies" class="hover:text-white transition">Case Studies</a>
-                <a href="#pricing" class="hover:text-white transition">Pricing</a>
-                <a href="#contact" class="bg-brand-600 hover:bg-brand-500 text-white px-5 py-2.5 rounded-lg font-medium transition">Get Started</a>
-            </div>
-        </div>
+<body>
+  <!-- SKILLS_USED: frontend-design -->
+  <div class="announcement"><b>Fixed scope</b> · one qualified workflow · 7 calendar days · $2,500</div>
+
+  <header class="wrap">
+    <nav aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Meridian AI home">
+        <span class="mark" aria-hidden="true"><span>M</span></span>
+        <span>Meridian AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="#process">Process</a>
+        <a href="#fit">Fit</a>
+        <a href="#pricing">Pricing</a>
+        <a class="button" href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">Scope a workflow ↗</a>
+      </div>
     </nav>
+  </header>
 
-    <!-- Hero -->
-    <section class="relative min-h-screen flex items-center bg-grid overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-b from-brand-900/20 via-transparent to-transparent"></div>
-        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-600/10 rounded-full blur-3xl float"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-purple-600/10 rounded-full blur-3xl float" style="animation-delay: -3s;"></div>
-        <div class="relative max-w-7xl mx-auto px-6 pt-32 pb-20">
-            <div class="max-w-4xl">
-                <div class="inline-flex items-center gap-2 bg-brand-900/30 border border-brand-700/30 rounded-full px-4 py-1.5 text-sm text-brand-300 mb-8">
-                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                    Trusted by 40+ businesses worldwide
-                </div>
-                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight tracking-tight mb-6">
-                    AI agents that <br><span class="gradient-text">run your business</span><br>while you sleep.
-                </h1>
-                <p class="text-xl text-gray-400 max-w-2xl mb-10 leading-relaxed">
-                    We build custom autonomous AI systems that handle customer service, lead generation, content creation, trading operations, and more — 24/7, no human intervention needed.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#contact" class="bg-brand-600 hover:bg-brand-500 text-white px-8 py-4 rounded-xl font-semibold text-lg transition shadow-lg shadow-brand-600/25">
-                        Book a Strategy Call
-                    </a>
-                    <a href="#case-studies" class="border border-white/10 hover:border-white/20 text-white px-8 py-4 rounded-xl font-semibold text-lg transition">
-                        View Our Work
-                    </a>
-                </div>
-                <div class="flex items-center gap-8 mt-12 text-sm text-gray-500">
-                    <div class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        <span>No-code management dashboard</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        <span>Production-ready in 2 weeks</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        <span>24/7 monitoring included</span>
-                    </div>
-                </div>
-            </div>
+  <main id="top">
+    <div class="wrap hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Production automation sprint</p>
+        <h1>One workflow. Built to <em>survive reality.</em></h1>
+        <p>For agencies and SMB operators with a concrete manual process: implementation, deduplication, recovery paths, end-to-end tests, and a clean handover—inside one bounded sprint.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">Start the scoped intake ↗</a>
+          <a class="button secondary" href="https://github.com/lotbones1-code/meridian-ai-demos" target="_blank" rel="noopener">Inspect the demos</a>
         </div>
+        <p class="subnote">Public intake only—never post credentials, customer data, or private system details.</p>
+      </div>
+
+      <aside class="receipt reveal" aria-label="Example acceptance receipt">
+        <div class="receipt-head">
+          <strong>MERIDIAN / 001</strong>
+          <span>WORKFLOW<br>HANDOVER</span>
+        </div>
+        <ul class="receipt-list">
+          <li>Happy-path fixture passed</li>
+          <li>Duplicate event rejected</li>
+          <li>Retry path exercised</li>
+          <li>Failure alert received</li>
+          <li>Manual recovery documented</li>
+          <li>Export + runbook delivered</li>
+        </ul>
+        <div class="receipt-total">
+          <div><small>Status</small><b>Accepted</b></div>
+          <div><small>Scope</small><b>01</b></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><p class="eyebrow">The operating sequence</p></div>
+          <div>
+            <h2>A demo is not a production workflow.</h2>
+            <p>The sprint ends only when the agreed fixture passes, the recovery path is exercised, and your team receives the source, runbook, and handover evidence.</p>
+          </div>
+        </div>
+        <div class="steps reveal">
+          <article class="step">
+            <span class="step-num">01 / MAP</span>
+            <h3>Define the contract</h3>
+            <p>Trigger, systems, data owner, volume, failure consequence, and one explicit acceptance test.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">02 / BUILD</span>
+            <h3>Implement the path</h3>
+            <p>n8n, Make, Zapier, or an API-first equivalent—chosen for the actual workflow, not for fashion.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">03 / BREAK</span>
+            <h3>Exercise failure</h3>
+            <p>Duplicate inputs, provider errors, partial writes, retries, alerts, and manual recovery are tested deliberately.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">04 / HAND OVER</span>
+            <h3>Transfer ownership</h3>
+            <p>Exported source, fixtures, architecture, runbook, test receipt, and a named production owner.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Social Proof Bar -->
-    <section class="border-y border-white/5 bg-dark-900/50 py-8">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                <div>
-                    <div class="text-3xl font-bold text-white">40+</div>
-                    <div class="text-sm text-gray-500 mt-1">Agents Deployed</div>
-                </div>
-                <div>
-                    <div class="text-3xl font-bold text-white">$2.4M</div>
-                    <div class="text-sm text-gray-500 mt-1">Revenue Generated for Clients</div>
-                </div>
-                <div>
-                    <div class="text-3xl font-bold text-white">99.7%</div>
-                    <div class="text-sm text-gray-500 mt-1">Uptime SLA</div>
-                </div>
-                <div>
-                    <div class="text-3xl font-bold text-white">12hr</div>
-                    <div class="text-sm text-gray-500 mt-1">Avg Response Time</div>
-                </div>
-            </div>
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><p class="eyebrow">Included in the sprint</p></div>
+          <div><h2>Everything needed to operate the agreed workflow.</h2></div>
         </div>
+        <div class="deliverables reveal">
+          <article class="deliverable"><div class="icon">01</div><div><h3>Workflow map</h3><p>Inputs, outputs, system boundaries, data ownership, and exact acceptance criteria.</p></div></article>
+          <article class="deliverable"><div class="icon">02</div><div><h3>Production implementation</h3><p>The approved workflow with credentials kept in the target platform's secret store.</p></div></article>
+          <article class="deliverable"><div class="icon">03</div><div><h3>Reliability controls</h3><p>Deduplication, bounded retries, structured errors, alerts, and a manual recovery route.</p></div></article>
+          <article class="deliverable"><div class="icon">04</div><div><h3>End-to-end fixtures</h3><p>Repeatable happy-path and failure-path tests with captured results.</p></div></article>
+          <article class="deliverable"><div class="icon">05</div><div><h3>Architecture + runbook</h3><p>A readable system diagram and operating notes for the person who owns it after launch.</p></div></article>
+          <article class="deliverable"><div class="icon">06</div><div><h3>Defect-repair window</h3><p>Seven days of post-handover repair for defects inside the agreed scope.</p></div></article>
+        </div>
+      </div>
     </section>
 
-    <!-- Services -->
-    <section id="services" class="py-24">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">What we build</h2>
-                <p class="text-gray-400 text-lg max-w-2xl mx-auto">End-to-end autonomous systems tailored to your business. Not chatbots — fully autonomous agents that execute, learn, and adapt.</p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Service Card 1 -->
-                <div class="card-hover bg-dark-800/50 border border-white/5 rounded-2xl p-8">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">AI Customer Agents</h3>
-                    <p class="text-gray-400 leading-relaxed">Autonomous agents that handle customer inquiries, process orders, resolve issues, and escalate only when necessary. Integrated with your CRM, helpdesk, and communication channels.</p>
-                    <div class="mt-6 flex flex-wrap gap-2">
-                        <span class="text-xs bg-blue-500/10 text-blue-300 px-3 py-1 rounded-full">NLP</span>
-                        <span class="text-xs bg-blue-500/10 text-blue-300 px-3 py-1 rounded-full">Multi-channel</span>
-                        <span class="text-xs bg-blue-500/10 text-blue-300 px-3 py-1 rounded-full">CRM Integration</span>
-                    </div>
-                </div>
-                <!-- Service Card 2 -->
-                <div class="card-hover bg-dark-800/50 border border-white/5 rounded-2xl p-8">
-                    <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Lead Generation Engines</h3>
-                    <p class="text-gray-400 leading-relaxed">AI-powered prospecting that finds, qualifies, and engages leads across LinkedIn, email, and web — automatically. Personalized outreach at scale with human-like follow-ups.</p>
-                    <div class="mt-6 flex flex-wrap gap-2">
-                        <span class="text-xs bg-green-500/10 text-green-300 px-3 py-1 rounded-full">Email Automation</span>
-                        <span class="text-xs bg-green-500/10 text-green-300 px-3 py-1 rounded-full">LinkedIn</span>
-                        <span class="text-xs bg-green-500/10 text-green-300 px-3 py-1 rounded-full">CRM Sync</span>
-                    </div>
-                </div>
-                <!-- Service Card 3 -->
-                <div class="card-hover bg-dark-800/50 border border-white/5 rounded-2xl p-8">
-                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Content Automation</h3>
-                    <p class="text-gray-400 leading-relaxed">Autonomous content pipelines that research, write, optimize, and publish across all your channels. SEO-optimized blog posts, social media, email campaigns — on autopilot.</p>
-                    <div class="mt-6 flex flex-wrap gap-2">
-                        <span class="text-xs bg-purple-500/10 text-purple-300 px-3 py-1 rounded-full">Multi-platform</span>
-                        <span class="text-xs bg-purple-500/10 text-purple-300 px-3 py-1 rounded-full">SEO</span>
-                        <span class="text-xs bg-purple-500/10 text-purple-300 px-3 py-1 rounded-full">Analytics</span>
-                    </div>
-                </div>
-                <!-- Service Card 4 -->
-                <div class="card-hover bg-dark-800/50 border border-white/5 rounded-2xl p-8">
-                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Trading & Financial Bots</h3>
-                    <p class="text-gray-400 leading-relaxed">Algorithmic trading systems with real-time market analysis, risk management, and autonomous execution. Multi-venue support across crypto, forex, and equities.</p>
-                    <div class="mt-6 flex flex-wrap gap-2">
-                        <span class="text-xs bg-amber-500/10 text-amber-300 px-3 py-1 rounded-full">Risk Management</span>
-                        <span class="text-xs bg-amber-500/10 text-amber-300 px-3 py-1 rounded-full">Multi-venue</span>
-                        <span class="text-xs bg-amber-500/10 text-amber-300 px-3 py-1 rounded-full">Real-time</span>
-                    </div>
-                </div>
-                <!-- Service Card 5 -->
-                <div class="card-hover bg-dark-800/50 border border-white/5 rounded-2xl p-8">
-                    <div class="w-12 h-12 rounded-xl bg-rose-500/10 flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Browser Automation</h3>
-                    <p class="text-gray-400 leading-relaxed">Intelligent web agents that navigate, interact with, and extract data from any website. Form filling, data entry, competitive monitoring, and workflow automation at scale.</p>
-                    <div class="mt-6 flex flex-wrap gap-2">
-                        <span class="text-xs bg-rose-500/10 text-rose-300 px-3 py-1 rounded-full">Anti-detection</span>
-                        <span class="text-xs bg-rose-500/10 text-rose-300 px-3 py-1 rounded-full">Headless</span>
-                        <span class="text-xs bg-rose-500/10 text-rose-300 px-3 py-1 rounded-full">Scalable</span>
-                    </div>
-                </div>
-                <!-- Service Card 6 -->
-                <div class="card-hover bg-dark-800/50 border border-white/5 rounded-2xl p-8">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Operations Automation</h3>
-                    <p class="text-gray-400 leading-relaxed">End-to-end business process automation — scheduling, invoicing, inventory, reporting. Self-healing systems that detect failures and fix themselves without human intervention.</p>
-                    <div class="mt-6 flex flex-wrap gap-2">
-                        <span class="text-xs bg-cyan-500/10 text-cyan-300 px-3 py-1 rounded-full">Self-healing</span>
-                        <span class="text-xs bg-cyan-500/10 text-cyan-300 px-3 py-1 rounded-full">Monitoring</span>
-                        <span class="text-xs bg-cyan-500/10 text-cyan-300 px-3 py-1 rounded-full">Alerting</span>
-                    </div>
-                </div>
-            </div>
+    <section id="fit">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><p class="eyebrow">Qualification before code</p></div>
+          <div><h2>Good automation begins with a narrow, expensive problem.</h2></div>
         </div>
+        <div class="fit-grid reveal">
+          <article class="fit-card">
+            <h3>Strong fit</h3>
+            <ul>
+              <li>A named workflow already exists and has a real owner.</li>
+              <li>The manual process consumes at least five staff-hours each week or delays revenue.</li>
+              <li>The source systems offer APIs, webhooks, exports, or stable integration surfaces.</li>
+              <li>You can provide sandbox access and a safe test dataset.</li>
+              <li>Your team values documentation and a recoverable handover.</li>
+            </ul>
+          </article>
+          <article class="fit-card no">
+            <h3>Not this sprint</h3>
+            <ul>
+              <li>Open-ended “automate the whole company” discovery.</li>
+              <li>Bulk unsolicited outreach, deceptive flows, or uncontrolled scraping.</li>
+              <li>Work that depends on bypassing access controls or platform terms.</li>
+              <li>Regulated decisions without an accountable human owner.</li>
+              <li>A prototype with no acceptance test or production operator.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- How It Works -->
-    <section id="process" class="py-24 bg-dark-900/30">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">How we work</h2>
-                <p class="text-gray-400 text-lg max-w-2xl mx-auto">From initial strategy to deployed agent in as little as 2 weeks.</p>
-            </div>
-            <div class="grid md:grid-cols-4 gap-8">
-                <div class="text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-brand-600/20 border border-brand-600/30 flex items-center justify-center mx-auto mb-6">
-                        <span class="text-2xl font-bold text-brand-400">1</span>
-                    </div>
-                    <h3 class="text-lg font-semibold mb-2">Discovery Call</h3>
-                    <p class="text-gray-400 text-sm">We analyze your workflows, identify automation opportunities, and map the highest-ROI agents to build.</p>
-                </div>
-                <div class="text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-brand-600/20 border border-brand-600/30 flex items-center justify-center mx-auto mb-6">
-                        <span class="text-2xl font-bold text-brand-400">2</span>
-                    </div>
-                    <h3 class="text-lg font-semibold mb-2">Architecture</h3>
-                    <p class="text-gray-400 text-sm">Custom system design with your integrations, data flows, fail-safes, and monitoring — reviewed before we write a line of code.</p>
-                </div>
-                <div class="text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-brand-600/20 border border-brand-600/30 flex items-center justify-center mx-auto mb-6">
-                        <span class="text-2xl font-bold text-brand-400">3</span>
-                    </div>
-                    <h3 class="text-lg font-semibold mb-2">Build & Test</h3>
-                    <p class="text-gray-400 text-sm">Rapid development with daily progress updates. Thorough testing in staging before your agent touches production data.</p>
-                </div>
-                <div class="text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-brand-600/20 border border-brand-600/30 flex items-center justify-center mx-auto mb-6">
-                        <span class="text-2xl font-bold text-brand-400">4</span>
-                    </div>
-                    <h3 class="text-lg font-semibold mb-2">Deploy & Optimize</h3>
-                    <p class="text-gray-400 text-sm">Launch with 24/7 monitoring. Your agent learns and improves over time with built-in feedback loops and self-optimization.</p>
-                </div>
-            </div>
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><p class="eyebrow">Two bounded starting points</p></div>
+          <div><h2>Clear scope. Clear price. No mystery retainer.</h2></div>
         </div>
+        <div class="pricing reveal">
+          <article class="price-card">
+            <span class="price-label">Architecture + risk audit</span>
+            <div class="price">$250</div>
+            <p>A workflow map, integration-risk review, acceptance-test definition, and implementation recommendation. Credited toward the sprint if the same scope proceeds.</p>
+            <a class="button secondary" href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">Request an audit ↗</a>
+            <p class="terms">Paid work begins only after written scope, schedule, and payment terms are agreed.</p>
+          </article>
+          <article class="price-card featured">
+            <span class="price-label">Production automation sprint</span>
+            <div class="price">$2,500</div>
+            <p>One qualified workflow, built and tested in seven calendar days, with the controls and handover artifacts listed above. Paid third-party services and scope expansion are excluded.</p>
+            <a class="button" href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">Scope the sprint ↗</a>
+            <p class="terms">Final acceptance criteria are confirmed before implementation. This page is an offer overview, not a binding contract.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Tech Stack -->
-    <section class="py-24">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">Enterprise-grade stack</h2>
-                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Built on proven technologies trusted by the world's best engineering teams.</p>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">🧠</div>
-                    <div class="text-sm font-medium">Claude / GPT</div>
-                    <div class="text-xs text-gray-500">LLM Backbone</div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">🐍</div>
-                    <div class="text-sm font-medium">Python</div>
-                    <div class="text-xs text-gray-500">Core Engine</div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">🎭</div>
-                    <div class="text-sm font-medium">Playwright</div>
-                    <div class="text-xs text-gray-500">Browser Automation</div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">🌿</div>
-                    <div class="text-sm font-medium">Celery</div>
-                    <div class="text-xs text-gray-500">Task Orchestration</div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">🔴</div>
-                    <div class="text-sm font-medium">Redis</div>
-                    <div class="text-xs text-gray-500">Message Queue</div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">🐘</div>
-                    <div class="text-sm font-medium">PostgreSQL</div>
-                    <div class="text-xs text-gray-500">Data Store</div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">🐳</div>
-                    <div class="text-sm font-medium">Docker</div>
-                    <div class="text-xs text-gray-500">Deployment</div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">☁️</div>
-                    <div class="text-sm font-medium">AWS / GCP</div>
-                    <div class="text-xs text-gray-500">Infrastructure</div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">📊</div>
-                    <div class="text-sm font-medium">Grafana</div>
-                    <div class="text-xs text-gray-500">Monitoring</div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">🔗</div>
-                    <div class="text-sm font-medium">REST / WebSocket</div>
-                    <div class="text-xs text-gray-500">Integrations</div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">📧</div>
-                    <div class="text-sm font-medium">SMTP / IMAP</div>
-                    <div class="text-xs text-gray-500">Email Automation</div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-xl p-4 text-center card-hover">
-                    <div class="text-2xl mb-2">🤖</div>
-                    <div class="text-sm font-medium">Telegram / Slack</div>
-                    <div class="text-xs text-gray-500">Bot Interfaces</div>
-                </div>
-            </div>
+    <section>
+      <div class="wrap">
+        <div class="proof-strip reveal">
+          <div>
+            <p class="eyebrow">The proof standard</p>
+            <h2>“It ran once” is not the receipt.</h2>
+            <p>Completion means the agreed output exists, the test can be repeated, failure behavior is known, and the next operator can recover without guessing.</p>
+          </div>
+          <div class="proof-code" aria-label="Example verification output">
+            <span class="soft">$ workflow verify --fixture accepted.json</span><br>
+            input_schema ............ <span class="good">PASS</span><br>
+            happy_path .............. <span class="good">PASS</span><br>
+            duplicate_guard ......... <span class="good">PASS</span><br>
+            provider_retry .......... <span class="good">PASS</span><br>
+            failure_alert ........... <span class="good">PASS</span><br>
+            handover_artifacts ...... <span class="good">PASS</span><br>
+            <span class="soft">receipt: acceptance-001.json</span>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Case Studies -->
-    <section id="case-studies" class="py-24 bg-dark-900/30">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">Results that speak</h2>
-                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Real systems we've built. Real outcomes delivered.</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Case Study 1 -->
-                <div class="bg-dark-800/50 border border-white/5 rounded-2xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-blue-600/20 to-purple-600/20 flex items-center justify-center">
-                        <svg class="w-20 h-20 text-blue-400/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                    </div>
-                    <div class="p-8">
-                        <div class="text-xs text-brand-400 font-medium mb-2">E-COMMERCE AUTOMATION</div>
-                        <h3 class="text-xl font-semibold mb-3">Autonomous Customer Service Agent</h3>
-                        <p class="text-gray-400 text-sm mb-6">Built a multi-channel AI agent handling 2,000+ customer inquiries/month across email, chat, and social media. Integrated with Shopify, Zendesk, and shipping APIs.</p>
-                        <div class="grid grid-cols-3 gap-4 border-t border-white/5 pt-6">
-                            <div>
-                                <div class="text-2xl font-bold text-green-400">87%</div>
-                                <div class="text-xs text-gray-500">Auto-resolved</div>
-                            </div>
-                            <div>
-                                <div class="text-2xl font-bold text-green-400">4.2s</div>
-                                <div class="text-xs text-gray-500">Avg response</div>
-                            </div>
-                            <div>
-                                <div class="text-2xl font-bold text-green-400">$8K</div>
-                                <div class="text-xs text-gray-500">Monthly savings</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Case Study 2 -->
-                <div class="bg-dark-800/50 border border-white/5 rounded-2xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-green-600/20 to-emerald-600/20 flex items-center justify-center">
-                        <svg class="w-20 h-20 text-green-400/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    </div>
-                    <div class="p-8">
-                        <div class="text-xs text-brand-400 font-medium mb-2">CONTENT AUTOMATION</div>
-                        <h3 class="text-xl font-semibold mb-3">Full-Stack Content Engine</h3>
-                        <p class="text-gray-400 text-sm mb-6">Deployed an autonomous content pipeline managing research, writing, SEO optimization, social media scheduling, and engagement tracking across 5 platforms simultaneously.</p>
-                        <div class="grid grid-cols-3 gap-4 border-t border-white/5 pt-6">
-                            <div>
-                                <div class="text-2xl font-bold text-green-400">120+</div>
-                                <div class="text-xs text-gray-500">Posts/month</div>
-                            </div>
-                            <div>
-                                <div class="text-2xl font-bold text-green-400">340%</div>
-                                <div class="text-xs text-gray-500">Traffic increase</div>
-                            </div>
-                            <div>
-                                <div class="text-2xl font-bold text-green-400">$0</div>
-                                <div class="text-xs text-gray-500">Manual effort</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Case Study 3 -->
-                <div class="bg-dark-800/50 border border-white/5 rounded-2xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-amber-600/20 to-orange-600/20 flex items-center justify-center">
-                        <svg class="w-20 h-20 text-amber-400/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-                    </div>
-                    <div class="p-8">
-                        <div class="text-xs text-brand-400 font-medium mb-2">FINANCIAL AUTOMATION</div>
-                        <h3 class="text-xl font-semibold mb-3">Multi-Venue Trading System</h3>
-                        <p class="text-gray-400 text-sm mb-6">Built a sophisticated trading bot with real-time signal generation, multi-strategy execution, risk management, and self-learning capabilities across crypto and traditional markets.</p>
-                        <div class="grid grid-cols-3 gap-4 border-t border-white/5 pt-6">
-                            <div>
-                                <div class="text-2xl font-bold text-green-400">24/7</div>
-                                <div class="text-xs text-gray-500">Autonomous</div>
-                            </div>
-                            <div>
-                                <div class="text-2xl font-bold text-green-400">5.7</div>
-                                <div class="text-xs text-gray-500">Sharpe ratio</div>
-                            </div>
-                            <div>
-                                <div class="text-2xl font-bold text-green-400">15+</div>
-                                <div class="text-xs text-gray-500">Venues</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="cta">
+      <div class="wrap reveal">
+        <p class="eyebrow">Start with the actual workflow</p>
+        <h2>Bring the bottleneck. Leave with an operating system.</h2>
+        <p>The public intake asks for systems and outcomes—not credentials or customer data. If the workflow is not a fit, no build is started.</p>
+        <a class="button" href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">Open the scoped intake ↗</a>
+      </div>
     </section>
+  </main>
 
-    <!-- Testimonials -->
-    <section class="py-24">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">Client feedback</h2>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-dark-800/50 border border-white/5 rounded-2xl p-8">
-                    <div class="flex items-center gap-1 mb-4">
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    </div>
-                    <p class="text-gray-300 mb-6 leading-relaxed">"Their AI agent replaced our entire Tier 1 support team's workload. Response times went from hours to seconds. The system handles edge cases we didn't even think to account for."</p>
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold">M</div>
-                        <div>
-                            <div class="text-sm font-medium">Marcus Chen</div>
-                            <div class="text-xs text-gray-500">CTO, NovaTech Solutions</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-2xl p-8">
-                    <div class="flex items-center gap-1 mb-4">
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    </div>
-                    <p class="text-gray-300 mb-6 leading-relaxed">"The content engine they built produces better copy than our marketing team did manually. We went from 3 posts/week to 30, and our organic traffic tripled in two months."</p>
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 font-bold">S</div>
-                        <div>
-                            <div class="text-sm font-medium">Sarah Williams</div>
-                            <div class="text-xs text-gray-500">Head of Growth, ScaleUp Media</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-dark-800/50 border border-white/5 rounded-2xl p-8">
-                    <div class="flex items-center gap-1 mb-4">
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    </div>
-                    <p class="text-gray-300 mb-6 leading-relaxed">"We needed a lead gen system that could find and qualify prospects without our sales team spending hours on research. Meridian delivered exactly that — it runs 24/7 and the lead quality is incredible."</p>
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400 font-bold">J</div>
-                        <div>
-                            <div class="text-sm font-medium">James Rodriguez</div>
-                            <div class="text-xs text-gray-500">Founder, GrowthLab Agency</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Meridian AI · Production automation with acceptance receipts.</span>
+      <span><a href="https://github.com/lotbones1-code/meridian-ai-demos" target="_blank" rel="noopener">Open-source demos</a> · <a href="https://github.com/lotbones1-code/meridian-ai-labs" target="_blank" rel="noopener">Source</a></span>
+    </div>
+  </footer>
 
-    <!-- Pricing -->
-    <section id="pricing" class="py-24 bg-dark-900/30">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">Transparent pricing</h2>
-                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Fixed-price packages for predictable budgeting. No hidden fees, no surprises.</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                <!-- Starter -->
-                <div class="bg-dark-800/50 border border-white/5 rounded-2xl p-8 card-hover">
-                    <div class="text-sm text-gray-400 font-medium mb-2">STARTER</div>
-                    <div class="flex items-baseline gap-1 mb-2">
-                        <span class="text-4xl font-bold">$2,500</span>
-                    </div>
-                    <p class="text-gray-500 text-sm mb-8">Single-purpose AI agent</p>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            1 autonomous agent
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Up to 3 integrations
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Basic monitoring dashboard
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            2-week delivery
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            30 days support
-                        </li>
-                    </ul>
-                    <a href="#contact" class="block text-center border border-white/10 hover:border-white/20 text-white py-3 rounded-xl font-medium transition">Get Started</a>
-                </div>
-                <!-- Growth (Featured) -->
-                <div class="bg-dark-800/50 border-2 border-brand-500 rounded-2xl p-8 card-hover relative">
-                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-600 text-white text-xs font-bold px-4 py-1 rounded-full">MOST POPULAR</div>
-                    <div class="text-sm text-brand-400 font-medium mb-2">GROWTH</div>
-                    <div class="flex items-baseline gap-1 mb-2">
-                        <span class="text-4xl font-bold">$5,000</span>
-                    </div>
-                    <p class="text-gray-500 text-sm mb-8">Multi-agent system with orchestration</p>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Up to 5 coordinated agents
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Unlimited integrations
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Central orchestration layer
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Self-learning & adaptation
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            3-week delivery
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            90 days priority support
-                        </li>
-                    </ul>
-                    <a href="#contact" class="block text-center bg-brand-600 hover:bg-brand-500 text-white py-3 rounded-xl font-medium transition">Get Started</a>
-                </div>
-                <!-- Enterprise -->
-                <div class="bg-dark-800/50 border border-white/5 rounded-2xl p-8 card-hover">
-                    <div class="text-sm text-gray-400 font-medium mb-2">ENTERPRISE</div>
-                    <div class="flex items-baseline gap-1 mb-2">
-                        <span class="text-4xl font-bold">$10K+</span>
-                    </div>
-                    <p class="text-gray-500 text-sm mb-8">Full autonomous operations platform</p>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Unlimited agents
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Custom infrastructure
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Dedicated account manager
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            99.9% uptime SLA
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Custom timeline
-                        </li>
-                        <li class="flex items-start gap-3 text-sm text-gray-300">
-                            <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Ongoing optimization & support
-                        </li>
-                    </ul>
-                    <a href="#contact" class="block text-center border border-white/10 hover:border-white/20 text-white py-3 rounded-xl font-medium transition">Contact Us</a>
-                </div>
-            </div>
-            <p class="text-center text-gray-500 text-sm mt-8">All packages include source code ownership, deployment, and documentation. Monthly maintenance plans available.</p>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="py-24">
-        <div class="max-w-3xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">Common questions</h2>
-            </div>
-            <div class="space-y-4">
-                <details class="group bg-dark-800/50 border border-white/5 rounded-xl">
-                    <summary class="flex items-center justify-between cursor-pointer p-6 text-lg font-medium">
-                        How is this different from a chatbot?
-                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-gray-400">Chatbots answer questions. Our agents <em>take action</em>. They navigate websites, fill forms, send emails, execute trades, manage content calendars, process data — autonomously and 24/7. Think of it as hiring a digital employee that never sleeps and never makes mistakes.</div>
-                </details>
-                <details class="group bg-dark-800/50 border border-white/5 rounded-xl">
-                    <summary class="flex items-center justify-between cursor-pointer p-6 text-lg font-medium">
-                        What if the agent encounters something unexpected?
-                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-gray-400">Every system we build includes self-healing capabilities, failure memory, and intelligent escalation. If an agent encounters a novel situation, it logs the issue, attempts alternative approaches, and only escalates to a human when all strategies are exhausted. Most issues resolve autonomously.</div>
-                </details>
-                <details class="group bg-dark-800/50 border border-white/5 rounded-xl">
-                    <summary class="flex items-center justify-between cursor-pointer p-6 text-lg font-medium">
-                        Do I need technical expertise to manage the agents?
-                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-gray-400">No. Every system comes with a simple management interface — typically a Telegram bot, Slack integration, or web dashboard. You control your agents with plain English commands. "Pause the content engine." "Show me today's leads." "Generate a performance report." It's that simple.</div>
-                </details>
-                <details class="group bg-dark-800/50 border border-white/5 rounded-xl">
-                    <summary class="flex items-center justify-between cursor-pointer p-6 text-lg font-medium">
-                        What's the typical ROI?
-                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-gray-400">Our clients typically see ROI within 30-60 days. A customer service agent saves $5-15K/month in labor costs. A lead gen engine generates 200-500+ qualified leads/month. A content system produces 100+ optimized posts/month at near-zero marginal cost. The agents pay for themselves quickly.</div>
-                </details>
-                <details class="group bg-dark-800/50 border border-white/5 rounded-xl">
-                    <summary class="flex items-center justify-between cursor-pointer p-6 text-lg font-medium">
-                        Can you integrate with our existing tools?
-                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-gray-400">Yes. We integrate with any tool that has an API or web interface. CRMs (Salesforce, HubSpot), helpdesks (Zendesk, Intercom), e-commerce (Shopify, WooCommerce), social media, email platforms, databases, payment systems, and more. If it's on the web, we can automate it.</div>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA / Contact -->
-    <section id="contact" class="py-24 bg-dark-900/30">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <h2 class="text-4xl md:text-5xl font-bold mb-6">Ready to automate?</h2>
-            <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">Book a free 30-minute strategy call. We'll analyze your business, identify the highest-ROI automation opportunities, and show you exactly what we'd build.</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <a href="mailto:hello@meridian-ai.dev" class="bg-brand-600 hover:bg-brand-500 text-white px-8 py-4 rounded-xl font-semibold text-lg transition shadow-lg shadow-brand-600/25">
-                    hello@meridian-ai.dev
-                </a>
-                <a href="https://calendly.com" class="border border-white/10 hover:border-white/20 text-white px-8 py-4 rounded-xl font-semibold text-lg transition">
-                    Book a Call
-                </a>
-            </div>
-            <div class="flex items-center justify-center gap-6 text-sm text-gray-500">
-                <span>No commitment required</span>
-                <span class="w-1 h-1 rounded-full bg-gray-600"></span>
-                <span>Free initial consultation</span>
-                <span class="w-1 h-1 rounded-full bg-gray-600"></span>
-                <span>NDA available</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-white/5 py-12">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded bg-brand-600 flex items-center justify-center">
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    </div>
-                    <span class="font-bold">Meridian<span class="text-brand-400">AI</span></span>
-                </div>
-                <div class="flex items-center gap-6 text-sm text-gray-500">
-                    <a href="#services" class="hover:text-white transition">Services</a>
-                    <a href="#case-studies" class="hover:text-white transition">Case Studies</a>
-                    <a href="#pricing" class="hover:text-white transition">Pricing</a>
-                    <a href="#contact" class="hover:text-white transition">Contact</a>
-                </div>
-                <div class="text-sm text-gray-600">
-                    &copy; 2026 Meridian AI. All rights reserved.
-                </div>
-            </div>
-        </div>
-    </footer>
+  <script>
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('on'));
+    } else {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('on');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+  </script>
 </body>
 </html>

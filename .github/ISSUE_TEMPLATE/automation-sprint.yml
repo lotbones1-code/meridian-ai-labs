@@ -1,0 +1,92 @@
+name: Production Automation Sprint inquiry
+description: Share a bounded workflow for a fit check. Do not include credentials or private customer data.
+title: "[Sprint inquiry] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for considering Meridian AI. This is a public intake, not a contract or purchase. **Never post passwords, API keys, customer records, or confidential system details here.**
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired business outcome
+      description: What should reliably happen when the workflow is operating?
+      placeholder: "When a qualified form is submitted, validate it, create or update the CRM record, assign an owner, and send a traceable acknowledgment."
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_process
+    attributes:
+      label: Current manual process and bottleneck
+      description: Describe the current steps, owner, and where time or revenue is lost.
+    validations:
+      required: true
+
+  - type: input
+    id: systems
+    attributes:
+      label: Systems involved
+      description: Names only—do not include URLs containing tokens, account IDs, or credentials.
+      placeholder: "Typeform, HubSpot, Google Workspace, Slack"
+    validations:
+      required: true
+
+  - type: input
+    id: volume
+    attributes:
+      label: Expected volume
+      placeholder: "About 150 events per weekday, with occasional bursts to 500"
+    validations:
+      required: true
+
+  - type: textarea
+    id: failure
+    attributes:
+      label: What happens if the workflow fails?
+      description: Include the business consequence and who should be alerted.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Proposed acceptance test
+      description: What observable result would prove the workflow is ready?
+      placeholder: "Given three approved test submissions—including one duplicate—the CRM contains two unique records, each has an owner, both acknowledgments are logged, and the duplicate is rejected with a traceable reason."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data_class
+    attributes:
+      label: Highest data sensitivity involved
+      options:
+        - Public or synthetic data only
+        - Ordinary business contact data
+        - Internal confidential business data
+        - Financial, health, identity, or other regulated data
+        - Not sure yet
+    validations:
+      required: true
+
+  - type: input
+    id: timeline
+    attributes:
+      label: Target timeline
+      placeholder: "Preferred start date or deadline"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Scope acknowledgement
+      options:
+        - label: I understand the architecture-and-risk audit is $250 and is credited toward the $2,500 sprint if the same scope proceeds.
+          required: true
+        - label: I understand paid work begins only after written scope, schedule, and payment terms are agreed.
+          required: true
+        - label: I have not included credentials, customer data, or confidential system details in this public issue.
+          required: true
