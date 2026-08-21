@@ -2,8 +2,8 @@
 
 A fixed-scope offer for one qualified business workflow: implementation, deduplication, recovery paths, end-to-end fixtures, an acceptance receipt, and handover documentation.
 
-- **Live site:** https://lotbones1-code.github.io/meridian-ai-labs/
-- **Public intake:** https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml
+- **Live offer + private intake:** https://lotbones1-code.github.io/meridian-ai-labs/#intake
+- **Public GitHub intake (fallback):** https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml
 - **Open-source demos:** https://github.com/lotbones1-code/meridian-ai-demos
 
 ## Offer boundaries

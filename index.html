@@ -218,10 +218,43 @@
     .proof-code .good { color: var(--signal); }
     .proof-code .soft { color: #aaa99f; }
 
-    .cta { text-align: center; padding: 118px 0; }
-    .cta h2 { max-width: 900px; margin: 0 auto 1.2rem; font-family: "Newsreader", serif; font-size: clamp(3.1rem, 7vw, 7rem); line-height: .87; letter-spacing: -.06em; }
-    .cta p { max-width: 650px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.05rem; }
-    .cta .button { font-size: 1rem; padding: 1rem 1.35rem; }
+    .cta { padding: 118px 0; }
+    .cta-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(2rem, 7vw, 6rem); align-items: start; }
+    .cta-copy { position: sticky; top: 32px; }
+    .cta h2 { max-width: 720px; margin: 0 0 1.2rem; font-family: "Newsreader", serif; font-size: clamp(3.1rem, 6vw, 6.4rem); line-height: .87; letter-spacing: -.06em; }
+    .cta-copy > p:not(.eyebrow) { max-width: 590px; margin: 0 0 1.5rem; color: var(--muted); font-size: 1.05rem; }
+    .intake-form { padding: clamp(1.45rem, 4vw, 2.4rem); border: 1px solid var(--ink); border-radius: var(--radius); background: var(--white); box-shadow: 9px 9px 0 var(--ink); }
+    .intake-form .field { margin-bottom: 1.15rem; }
+    .intake-form .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .intake-form label { display: block; margin-bottom: .42rem; font: 500 .72rem/1.4 "DM Mono", monospace; letter-spacing: .035em; text-transform: uppercase; }
+    .intake-form .optional { color: var(--muted); font-weight: 400; }
+    .intake-form input,
+    .intake-form textarea,
+    .intake-form select {
+      width: 100%;
+      border: 1px solid var(--ink);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 500 .94rem/1.5 "Manrope", sans-serif;
+      padding: .82rem .9rem;
+      outline: none;
+      transition: box-shadow .16s ease, background .16s ease;
+    }
+    .intake-form textarea { min-height: 116px; resize: vertical; }
+    .intake-form input:focus,
+    .intake-form textarea:focus,
+    .intake-form select:focus { background: var(--white); box-shadow: 0 0 0 3px var(--signal); }
+    .intake-form .button { width: 100%; margin-top: .35rem; font-size: 1rem; padding: 1rem 1.35rem; cursor: pointer; }
+    .intake-form .button:disabled { cursor: wait; opacity: .68; transform: none; box-shadow: 4px 4px 0 var(--signal); }
+    .form-note { margin: 1rem 0 0; color: var(--muted); font: 400 .68rem/1.55 "DM Mono", monospace; }
+    .form-status { display: none; margin-top: 1rem; padding: .85rem 1rem; border: 1px solid var(--ink); border-radius: 10px; font-size: .86rem; }
+    .form-status.show { display: block; }
+    .form-status.success { background: var(--signal); }
+    .form-status.error { background: #ffe0d9; }
+    .public-fallback { margin-top: 1.1rem; font: 500 .72rem/1.5 "DM Mono", monospace; }
+    .public-fallback a { text-underline-offset: 4px; }
+    .honey { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 
     footer { border-top: 1px solid var(--line); padding: 2.2rem 0; }
     .footer-inner { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font: 400 .72rem/1.6 "DM Mono", monospace; }
@@ -234,7 +267,8 @@
       .nav-links a:not(.button) { display: none; }
       .hero { grid-template-columns: 1fr; min-height: auto; padding: 68px 0 90px; }
       .receipt { margin: 2rem auto 0; }
-      .section-head, .pricing, .proof-strip { grid-template-columns: 1fr; }
+      .section-head, .pricing, .proof-strip, .cta-layout { grid-template-columns: 1fr; }
+      .cta-copy { position: static; }
       .steps { grid-template-columns: repeat(2, 1fr); }
       .step:nth-child(2) { border-right: 0; }
       .step:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
@@ -256,6 +290,7 @@
       .step-num { margin-bottom: 2rem; }
       .deliverable { grid-template-columns: 45px 1fr; }
       .deliverable .icon { width: 42px; height: 42px; }
+      .intake-form .field-row { grid-template-columns: 1fr; gap: 0; }
       .footer-inner { flex-direction: column; }
     }
 
@@ -280,7 +315,7 @@
         <a href="#process">Process</a>
         <a href="#fit">Fit</a>
         <a href="#pricing">Pricing</a>
-        <a class="button" href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">Scope a workflow ↗</a>
+        <a class="button" href="#intake">Scope a workflow ↓</a>
       </div>
     </nav>
   </header>
@@ -292,10 +327,10 @@
         <h1>One workflow. Built to <em>survive reality.</em></h1>
         <p>For agencies and SMB operators with a concrete manual process: implementation, deduplication, recovery paths, end-to-end tests, and a clean handover—inside one bounded sprint.</p>
         <div class="hero-actions">
-          <a class="button" href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">Start the scoped intake ↗</a>
+          <a class="button" href="#intake">Start the private intake ↓</a>
           <a class="button secondary" href="https://github.com/lotbones1-code/meridian-ai-demos" target="_blank" rel="noopener">Inspect the demos</a>
         </div>
-        <p class="subnote">Public intake only—never post credentials, customer data, or private system details.</p>
+        <p class="subnote">No GitHub account required. Never send credentials, customer records, or private system data.</p>
       </div>
 
       <aside class="receipt reveal" aria-label="Example acceptance receipt">
@@ -411,14 +446,14 @@
             <span class="price-label">Architecture + risk audit</span>
             <div class="price">$250</div>
             <p>A workflow map, integration-risk review, acceptance-test definition, and implementation recommendation. Credited toward the sprint if the same scope proceeds.</p>
-            <a class="button secondary" href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">Request an audit ↗</a>
+            <a class="button secondary" href="#intake">Request an audit ↓</a>
             <p class="terms">Paid work begins only after written scope, schedule, and payment terms are agreed.</p>
           </article>
           <article class="price-card featured">
             <span class="price-label">Production automation sprint</span>
             <div class="price">$2,500</div>
             <p>One qualified workflow, built and tested in seven calendar days, with the controls and handover artifacts listed above. Paid third-party services and scope expansion are excluded.</p>
-            <a class="button" href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">Scope the sprint ↗</a>
+            <a class="button" href="#intake">Scope the sprint ↓</a>
             <p class="terms">Final acceptance criteria are confirmed before implementation. This page is an offer overview, not a binding contract.</p>
           </article>
         </div>
@@ -447,12 +482,88 @@
       </div>
     </section>
 
-    <section class="cta">
-      <div class="wrap reveal">
-        <p class="eyebrow">Start with the actual workflow</p>
-        <h2>Bring the bottleneck. Leave with an operating system.</h2>
-        <p>The public intake asks for systems and outcomes—not credentials or customer data. If the workflow is not a fit, no build is started.</p>
-        <a class="button" href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">Open the scoped intake ↗</a>
+    <section class="cta" id="intake">
+      <div class="wrap cta-layout reveal">
+        <div class="cta-copy">
+          <p class="eyebrow">Private, no-login intake</p>
+          <h2>Bring the bottleneck. Leave with an operating system.</h2>
+          <p>Describe the workflow at a high level. Meridian will review the fit before requesting access or proposing paid work.</p>
+          <p class="public-fallback">Prefer a public, inspectable route? <a href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">Use the GitHub intake ↗</a></p>
+        </div>
+
+        <form class="intake-form" id="workflow-intake">
+          <input type="hidden" name="_subject" value="New Meridian AI workflow intake">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="form_source" value="meridian-ai-labs">
+          <div class="honey" aria-hidden="true">
+            <label for="company_website">Leave this field empty</label>
+            <input id="company_website" name="_honey" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="company_role">Company + role <span class="optional">(optional)</span></label>
+            <input id="company_role" name="company_role" type="text" autocomplete="organization-title">
+          </div>
+
+          <div class="field">
+            <label for="workflow">Workflow: trigger → systems → outcome</label>
+            <textarea id="workflow" name="workflow" placeholder="Example: A signed proposal in HubSpot should create the project, assign the owner, and post the handoff summary in Slack." required></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="systems">Systems involved</label>
+              <input id="systems" name="systems" type="text" placeholder="HubSpot, Slack, Airtable…" required>
+            </div>
+            <div class="field">
+              <label for="starting_point">Starting point</label>
+              <select id="starting_point" name="starting_point" required>
+                <option value="" selected disabled>Select one</option>
+                <option>Architecture + risk audit — $250</option>
+                <option>Production automation sprint — $2,500</option>
+                <option>Not sure — qualify the workflow first</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="impact">Current cost or failure consequence</label>
+            <textarea id="impact" name="impact" placeholder="Hours lost each week, delayed revenue, rework, errors, or customer impact." required></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="acceptance">What would prove it works?</label>
+              <input id="acceptance" name="acceptance" type="text" placeholder="One concrete acceptance test" required>
+            </div>
+            <div class="field">
+              <label for="timeline">Timeline</label>
+              <select id="timeline" name="timeline" required>
+                <option value="" selected disabled>Select one</option>
+                <option>Ready to start within 2 weeks</option>
+                <option>Planning for the next 30 days</option>
+                <option>This quarter</option>
+                <option>Researching options</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="button" type="submit">Send the workflow securely ↗</button>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          <p class="form-note">Do not include passwords, API keys, customer records, or regulated data. Responses are relayed through FormSubmit and may be retained by that service for up to 30 days.</p>
+        </form>
       </div>
     </section>
   </main>
@@ -480,6 +591,51 @@
       }, { threshold: .12 });
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     }
+
+    const intakeForm = document.getElementById('workflow-intake');
+    const formStatus = document.getElementById('form-status');
+    const submitButton = intakeForm.querySelector('button[type="submit"]');
+    const recipient = [115, 115, 106, 52, 115, 104, 97, 109, 105, 108, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109]
+      .map(code => String.fromCharCode(code))
+      .join('');
+
+    intakeForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!intakeForm.reportValidity()) return;
+
+      if (intakeForm.elements._honey.value) {
+        formStatus.textContent = 'Received.';
+        formStatus.className = 'form-status show success';
+        intakeForm.reset();
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending…';
+      formStatus.className = 'form-status';
+
+      try {
+        const response = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(intakeForm)
+        });
+        const result = await response.json();
+        if (!response.ok || result.success === false || result.success === 'false') {
+          throw new Error('Submission was not accepted.');
+        }
+
+        intakeForm.reset();
+        formStatus.textContent = 'Received. Meridian will review the workflow and reply by email.';
+        formStatus.className = 'form-status show success';
+      } catch (error) {
+        formStatus.innerHTML = 'The private form could not send. Please use the <a href="https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml" target="_blank" rel="noopener">public GitHub intake ↗</a>.';
+        formStatus.className = 'form-status show error';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send the workflow securely ↗';
+      }
+    });
   </script>
 </body>
 </html>
