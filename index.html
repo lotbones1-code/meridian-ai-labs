@@ -635,6 +635,13 @@
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="form_source" value="meridian-ai-labs">
+          <input type="hidden" name="utm_source" value="">
+          <input type="hidden" name="utm_medium" value="">
+          <input type="hidden" name="utm_campaign" value="">
+          <input type="hidden" name="utm_content" value="">
+          <input type="hidden" name="utm_term" value="">
+          <input type="hidden" name="landing_path" value="">
+          <input type="hidden" name="referrer_host" value="">
           <div class="honey" aria-hidden="true">
             <label for="company_website">Leave this field empty</label>
             <input id="company_website" name="_honey" type="text" tabindex="-1" autocomplete="off">
@@ -701,7 +708,7 @@
 
           <button class="button" type="submit">Send the workflow securely ↗</button>
           <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-          <p class="form-note">Do not include passwords, API keys, customer records, or regulated data. Responses are relayed through FormSubmit and may be retained by that service for up to 30 days.</p>
+          <p class="form-note">Do not include passwords, API keys, customer records, or regulated data. Responses are relayed through FormSubmit and may be retained by that service for up to 30 days. If present, campaign parameters and the referring hostname are included only when you submit; Meridian uses no tracking cookies.</p>
         </form>
       </div>
     </section>
@@ -737,6 +744,20 @@
     const recipient = [115, 115, 106, 52, 115, 104, 97, 109, 105, 108, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109]
       .map(code => String.fromCharCode(code))
       .join('');
+
+    const campaignParams = new URLSearchParams(window.location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(name => {
+      const value = campaignParams.get(name);
+      if (value) intakeForm.elements[name].value = value.slice(0, 160);
+    });
+    intakeForm.elements.landing_path.value = window.location.pathname.slice(0, 300);
+    try {
+      intakeForm.elements.referrer_host.value = document.referrer
+        ? new URL(document.referrer).hostname.slice(0, 253)
+        : 'direct';
+    } catch {
+      intakeForm.elements.referrer_host.value = 'unknown';
+    }
 
     intakeForm.addEventListener('submit', async event => {
       event.preventDefault();
