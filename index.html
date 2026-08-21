@@ -26,7 +26,10 @@
         "@id": "https://lotbones1-code.github.io/meridian-ai-labs/#organization",
         "name": "Meridian AI",
         "url": "https://lotbones1-code.github.io/meridian-ai-labs/",
-        "description": "Production automation with explicit acceptance tests, recovery paths, and handover receipts."
+        "description": "Production automation with explicit acceptance tests, recovery paths, and handover receipts.",
+        "founder": {
+          "@id": "https://lotbones1-code.github.io/meridian-ai-labs/#shamil-kaye"
+        }
       },
       {
         "@type": "Service",
@@ -52,6 +55,20 @@
             "priceCurrency": "USD",
             "url": "https://lotbones1-code.github.io/meridian-ai-labs/#intake"
           }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://lotbones1-code.github.io/meridian-ai-labs/#shamil-kaye",
+        "name": "Shamil Kaye",
+        "jobTitle": "AI automation builder and ecommerce operator",
+        "url": "https://github.com/lotbones1-code",
+        "worksFor": {
+          "@id": "https://lotbones1-code.github.io/meridian-ai-labs/#organization"
+        },
+        "sameAs": [
+          "https://github.com/lotbones1-code",
+          "https://app.qwoted.com/sources/shamil-kaye"
         ]
       }
     ]
@@ -247,6 +264,49 @@
     .fit-card li::before { content: "+"; position: absolute; left: .1rem; color: #5f7b00; font: 500 1rem/1.5 "DM Mono", monospace; }
     .fit-card.no li::before { content: "—"; color: var(--coral); }
 
+    .operator-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 9px 9px 0 var(--signal);
+    }
+    .operator-panel::after {
+      content: "NAMED\A OWNER";
+      white-space: pre;
+      position: absolute;
+      right: 28px;
+      top: 24px;
+      padding: .48rem .62rem;
+      border: 2px solid var(--coral);
+      color: var(--coral);
+      font: 500 .67rem/1.08 "DM Mono", monospace;
+      letter-spacing: .09em;
+      transform: rotate(5deg);
+    }
+    .operator-intro { padding: clamp(2rem, 5vw, 4.5rem); border-right: 1px solid rgba(255,255,255,.2); }
+    .operator-intro .eyebrow::before { background: var(--signal); }
+    .operator-intro h2 {
+      max-width: 620px;
+      margin-bottom: 1.25rem;
+      font-family: "Newsreader", serif;
+      font-size: clamp(3rem, 5.5vw, 5.8rem);
+      line-height: .88;
+      letter-spacing: -.055em;
+    }
+    .operator-intro > p:not(.eyebrow) { max-width: 580px; margin: 0 0 1.6rem; color: #d6d2c8; }
+    .operator-link { color: var(--signal); font: 500 .78rem/1.5 "DM Mono", monospace; text-underline-offset: 5px; }
+    .operator-evidence { display: grid; align-content: center; padding: clamp(2rem, 5vw, 4.5rem); }
+    .evidence-row { padding: 1.3rem 0; border-top: 1px solid rgba(255,255,255,.2); }
+    .evidence-row:first-child { border-top: 0; }
+    .evidence-row span { display: block; margin-bottom: .42rem; color: var(--signal); font: 500 .7rem/1 "DM Mono", monospace; letter-spacing: .07em; text-transform: uppercase; }
+    .evidence-row h3 { margin: 0 0 .42rem; font-family: "Newsreader", serif; font-size: 1.65rem; letter-spacing: -.025em; }
+    .evidence-row p { max-width: 520px; margin: 0; color: #aaa99f; font-size: .88rem; }
+
     .pricing { display: grid; grid-template-columns: .75fr 1.25fr; gap: 1.4rem; align-items: stretch; }
     .price-card { position: relative; padding: clamp(1.7rem, 4vw, 3rem); border: 1px solid var(--ink); border-radius: var(--radius); background: var(--white); overflow: hidden; }
     .price-card.featured { background: var(--signal); }
@@ -313,12 +373,13 @@
       .nav-links a:not(.button) { display: none; }
       .hero { grid-template-columns: 1fr; min-height: auto; padding: 68px 0 90px; }
       .receipt { margin: 2rem auto 0; }
-      .section-head, .pricing, .proof-strip, .cta-layout { grid-template-columns: 1fr; }
+      .section-head, .pricing, .proof-strip, .cta-layout, .operator-panel { grid-template-columns: 1fr; }
       .cta-copy { position: static; }
       .steps { grid-template-columns: repeat(2, 1fr); }
       .step:nth-child(2) { border-right: 0; }
       .step:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
       .fit-grid { grid-template-columns: 1fr; }
+      .operator-intro { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.2); }
     }
 
     @media (max-width: 620px) {
@@ -348,7 +409,8 @@
   </style>
 </head>
 <body>
-  <!-- SKILLS_USED: frontend-design -->
+  <!-- DESIGN SPEC: editorial-industrial; paper #f1eee6, ink #171713, signal #d8ff3e, coral #ff5f43; Newsreader + Manrope + DM Mono; asymmetric evidence-led layout; restrained lift/reveal motion; CSS-only graphics. -->
+  <!-- SKILLS_USED: frontend-design, web-design-engineer -->
   <div class="announcement"><b>Fixed scope</b> · one qualified workflow · 7 calendar days · $2,500</div>
 
   <header class="wrap">
@@ -360,6 +422,7 @@
       <div class="nav-links">
         <a href="#process">Process</a>
         <a href="#fit">Fit</a>
+        <a href="#operator">Operator</a>
         <a href="#pricing">Pricing</a>
         <a class="button" href="#intake">Scope a workflow ↓</a>
       </div>
@@ -477,6 +540,36 @@
               <li>A prototype with no acceptance test or production operator.</li>
             </ul>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="operator">
+      <div class="wrap">
+        <div class="operator-panel reveal">
+          <div class="operator-intro">
+            <p class="eyebrow">The named operator</p>
+            <h2>A real person owns the handover.</h2>
+            <p>Meridian is built and operated by Shamil Kaye, an ecommerce operator and AI-automation builder. Every sprint stays attached to one named workflow, one acceptance condition, and one accountable production owner.</p>
+            <a class="operator-link" href="https://github.com/lotbones1-code" target="_blank" rel="noopener">Inspect Shamil’s GitHub ↗</a>
+          </div>
+          <div class="operator-evidence" aria-label="Operator evidence">
+            <article class="evidence-row">
+              <span>01 / Public work</span>
+              <h3>Inspect before you inquire.</h3>
+              <p>The open-source demos and site source are public, so the operating standard is visible before a sales conversation.</p>
+            </article>
+            <article class="evidence-row">
+              <span>02 / Explicit boundaries</span>
+              <h3>No borrowed authority.</h3>
+              <p>Claims stay tied to artifacts and receipts. Unverified client outcomes, anonymous case studies, and vague “AI transformation” promises are not used as proof.</p>
+            </article>
+            <article class="evidence-row">
+              <span>03 / Accountable handover</span>
+              <h3>Ownership survives launch.</h3>
+              <p>The recovery route, production owner, and repeatable acceptance test are documented before the workflow is called complete.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>

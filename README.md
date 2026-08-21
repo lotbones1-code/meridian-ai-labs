@@ -5,6 +5,7 @@ A fixed-scope offer for one qualified business workflow: implementation, dedupli
 - **Live offer + private intake:** https://lotbones1-code.github.io/meridian-ai-labs/#intake
 - **Public GitHub intake (fallback):** https://github.com/lotbones1-code/meridian-ai-labs/issues/new?template=automation-sprint.yml
 - **Open-source demos:** https://github.com/lotbones1-code/meridian-ai-demos
+- **Named operator:** Shamil Kaye, with public work at https://github.com/lotbones1-code
 
 ## Offer boundaries
 
