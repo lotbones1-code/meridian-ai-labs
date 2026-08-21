@@ -323,6 +323,10 @@
     .proof-code { padding: 1.25rem; background: var(--ink); color: var(--white); border-radius: 12px; font: 400 .72rem/1.85 "DM Mono", monospace; box-shadow: 7px 7px 0 rgba(255,255,255,.65); overflow: auto; }
     .proof-code .good { color: var(--signal); }
     .proof-code .soft { color: #aaa99f; }
+    .proof-live { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.22); }
+    .proof-live img { display: block; width: 174px; height: 20px; }
+    .proof-live a { color: var(--white); text-underline-offset: 4px; }
+    .proof-live > a:last-child { white-space: nowrap; }
 
     .cta { padding: 118px 0; }
     .cta-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(2rem, 7vw, 6rem); align-items: start; }
@@ -616,6 +620,12 @@
             failure_alert ........... <span class="good">PASS</span><br>
             handover_artifacts ...... <span class="good">PASS</span><br>
             <span class="soft">receipt: acceptance-001.json</span>
+            <div class="proof-live" aria-label="Public reference implementation checks">
+              <a href="https://github.com/lotbones1-code/meridian-ai-demos/actions/workflows/reference-checks.yml" target="_blank" rel="noopener" aria-label="Inspect the current Reference checks status on GitHub">
+                <img src="https://github.com/lotbones1-code/meridian-ai-demos/actions/workflows/reference-checks.yml/badge.svg?branch=main" alt="Reference checks status" width="174" height="20" loading="lazy">
+              </a>
+              <a href="https://github.com/lotbones1-code/meridian-ai-demos/tree/main/tests" target="_blank" rel="noopener">Inspect 4 public tests ↗</a>
+            </div>
           </div>
         </div>
       </div>
