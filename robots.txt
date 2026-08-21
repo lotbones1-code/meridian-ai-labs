@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lotbones1-code.github.io/meridian-ai-labs/sitemap.xml
